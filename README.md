@@ -17,6 +17,11 @@
 
 HTML5, Tailwind CSS (Play CDN), власні стилі CSS, JavaScript.
 
+## Live Demo
+
+- GitHub Pages: https://andriikomarychkopp2025-creator.github.io/nextgame/
+- Netlify: https://nextgame-komarychko.netlify.app/
+
 ## Автор
 
 Андрій Комаричко
