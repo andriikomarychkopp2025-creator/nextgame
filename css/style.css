@@ -1,0 +1,194 @@
+/* NextGame — власні стилі.
+   Усі сторінки зверстані класами Tailwind (кольори — у js/tailwind.config.js).
+   Тут лишився тільки hero головної сторінки: псевдоелемент ::after,
+   mask-image і градієнти, які незручно писати класами. */
+
+:root {
+	/* Colors */
+	--color-surface: #1b1d36;
+	--color-border: #4a4c6a;
+	--color-accent: #00e5c3;
+	--color-text-muted: #9395b2;
+	--color-text-subtle: #9395b2;
+
+	/* Typography */
+	--font-size-sm: 13px;
+	--font-size-lg: 16px;
+	--font-size-xl: 18px;
+	--font-size-h1: 44px;
+
+	/* Spacing (кратні 4/8) */
+	--spacing-xs: 6px;
+	--spacing-sm: 8px;
+	--spacing-compact: 12px;
+	--spacing-md: 16px;
+	--spacing-content: 24px;
+	--spacing-lg: 32px;
+	--spacing-xl: 64px;
+	--spacing-2xl: 96px;
+
+	/* Border */
+	--border-width: 1px;
+
+	/* Border radius */
+	--radius-sm: 6px;
+
+	/* Sizes */
+	--page-max-width: 1440px;
+
+	/* Media (ЛР7): вбудовані відео й карта; Tailwind читає їх як aspect-[var(--media-ratio)] */
+	--media-ratio: 16 / 9;
+	--map-ratio: 4 / 3;
+
+	/* Assets (шлях відносно css/style.css) */
+	--hero-image: url("../assets/images/hero-bg.webp");
+}
+
+/* ===== Базові стилі ===== */
+
+/* box-sizing, скидання відступів і img { display: block } дає Preflight від Tailwind,
+   а фон, шрифт і «липкий» підвал задано класами на <body>. */
+
+/* ===== Hero ===== */
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	max-width: var(--page-max-width);
+	margin-inline: auto;
+	overflow: hidden;
+}
+
+/* Фонове зображення займає праву частину секції й плавно зникає зліва. */
+.hero::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(58%, 100% - 600px);
+	background: var(--hero-image) right center / cover no-repeat;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+	mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.hero__container {
+	padding-block: var(--spacing-xl) var(--spacing-2xl);
+}
+
+.hero__content {
+	max-width: 540px;
+}
+
+.hero__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-xs);
+	margin: 0 0 var(--spacing-content);
+	padding: 7px var(--spacing-compact);
+	font-size: var(--font-size-sm);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--color-accent);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+
+.hero__badge-icon {
+	font-size: 12px;
+	line-height: 1;
+}
+
+.hero__title {
+	margin: 0 0 20px;
+	font-size: var(--font-size-h1);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.01em;
+}
+
+.hero__description {
+	max-width: 520px;
+	margin: 0 0 var(--spacing-lg);
+	font-size: var(--font-size-xl);
+	line-height: 1.55;
+	color: var(--color-text-muted);
+}
+
+.hero__benefits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm) var(--spacing-md);
+	margin: var(--spacing-content) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hero__benefit {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-subtle);
+}
+
+/* Галочка декоративна: після «/» — порожній текст для скрінрідерів. */
+.hero__benefit::before {
+	content: "✓";
+	content: "✓" / "";
+	margin-right: var(--spacing-xs);
+}
+
+/* ===== Адаптив hero ===== */
+
+/* Широкі екрани та зменшений масштаб: секція обмежена 1440px,
+   тож розмиваємо всі краї картинки, щоб не було видно її прямокутника. */
+@media (min-width: 1441px) {
+	.hero::after {
+		-webkit-mask-image:
+			linear-gradient(90deg, transparent 0%, #000 30%, #000 80%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(90deg, transparent 0%, #000 30%, #000 80%, transparent 100%),
+			linear-gradient(180deg, transparent 0%, #000 15%, #000 80%, transparent 100%);
+		mask-composite: intersect;
+	}
+}
+
+/* Планшет: картинка переходить під текст. */
+@media (max-width: 1100px) {
+	.hero__container {
+		padding-bottom: 0;
+	}
+
+	.hero__content {
+		max-width: 640px;
+	}
+
+	.hero::after {
+		position: relative;
+		z-index: auto;
+		display: block;
+		width: min(100%, 760px);
+		margin-inline: auto;
+		aspect-ratio: 16 / 10;
+		-webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+		mask-image: radial-gradient(ellipse at center, #000 50%, transparent 72%);
+	}
+}
+
+/* Мобільний: менший заголовок і опис. */
+@media (max-width: 768px) {
+	.hero__container {
+		padding-top: var(--spacing-lg);
+	}
+
+	.hero__title {
+		font-size: 32px;
+	}
+
+	.hero__description {
+		font-size: var(--font-size-lg);
+	}
+}
